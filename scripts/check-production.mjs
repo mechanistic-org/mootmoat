@@ -144,7 +144,7 @@ try {
   await page.click('button[aria-label="Search documentation"]');
   await page.waitForSelector('dialog[open] input');
   await page.type('dialog[open] input', "provenance");
-  await page.waitForSelector(".pagefind-ui__result-link");
+  await page.waitForSelector('.pagefind-ui__result-link[href*="/docs/workbook/"]');
   const results = await page.$$eval(".pagefind-ui__result-link", (nodes) => nodes.map((a) => ({text:a.textContent,href:a.getAttribute("href")})));
   assert.ok(results.some((r) => r.href.includes("workbook")));
   await page.screenshot({path:path.join(output,"mobile-search.png")});
