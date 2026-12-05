@@ -10,7 +10,7 @@ import sharp from "sharp";
 
 // Bounded local presentation checks, not Worker/R2 or production acceptance.
 const root = fileURLToPath(new URL("../", import.meta.url));
-const dist = path.join(root, "dist");
+const dist = path.join(root, "dist", "client");
 const output = process.env.DESIGN_OUTPUT || path.join(os.tmpdir(), "mootmoat-10-design");
 await mkdir(output, { recursive: true });
 const routes = ["/", "/docs/", "/docs/what-is-mootmoat/", "/docs/doctrine/", "/docs/workbook/", "/docs/faq/", "/docs/ontology-gap/", "/404.html"];

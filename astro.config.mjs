@@ -6,7 +6,11 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 import cloudflare from "@astrojs/cloudflare";
 
-const isProduction = process.env.CF_PAGES === "1";
+import assert from "node:assert/strict";
+import { fileURLToPath } from "node:url";
+import { unified } from "@astrojs/markdown-remark";
+
+const localDev = process.argv.includes("dev");
 import expressiveCode, { createInlineSvgUrl } from "astro-expressive-code";
 import icon from "astro-icon";
 
@@ -17,14 +21,28 @@ const copySvg = createInlineSvgUrl(
 
 // https://astro.build/config
 export default defineConfig({
-  output: isProduction ? "static" : "server",
-  adapter: cloudflare({
+  output: "static",
+  session: false,
+  compressHTML: true,
+  markdown: { processor: unified() },
+  adapter: localDev ? undefined : cloudflare({
+    prerenderEnvironment: "node",
     imageService: "compile",
   }),
   site: "https://mootmoat.com",
   // Dynamic R2 filename routes must also match without a final slash.
   trailingSlash: "ignore",
   integrations: [
+    {
+      name: "mootmoat-r2-route",
+      hooks: {
+        "astro:routes:resolved": ({ routes }) => {
+          if (localDev) return;
+          const assetRoute = routes.find((route) => route.pattern === "/assets/[...path]");
+          assert.ok(assetRoute && !assetRoute.isPrerendered, "The R2 asset route must run on the Worker");
+        },
+      },
+    },
     expressiveCode({
       plugins: [pluginLineNumbers()],
       themes: ["dracula"],
@@ -71,6 +89,7 @@ export default defineConfig({
   ],
 
   vite: {
+    resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } },
     plugins: [tailwindcss()],
     server: {
       fs: {
@@ -78,11 +97,6 @@ export default defineConfig({
       },
       watch: {
         ignored: ["**/public/assets/**", "**/public/assets", "**/R2_MIRROR/**"],
-      },
-    },
-    resolve: {
-      alias: {
-        ...(isProduction ? { "react-dom/server": "react-dom/server.edge" } : {}),
       },
     },
     // stop inlining short scripts to fix issues with ClientRouter

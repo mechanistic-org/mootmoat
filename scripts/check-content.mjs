@@ -4,7 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-const dist = path.join(root, "dist");
+const dist = path.join(root, "dist", "client");
 const routes = ["/", "/docs/", "/docs/what-is-mootmoat/", "/docs/doctrine/", "/docs/workbook/", "/docs/faq/", "/docs/ontology-gap/"];
 const files = await readdir(dist, { recursive: true });
 const htmlFiles = files.filter((file) => file.endsWith(".html")).sort();

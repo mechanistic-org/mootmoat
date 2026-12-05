@@ -6,11 +6,11 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "astro build && pagefind --site dist",
-    "build:worker": "node ./scripts/build-cloudflare-worker.mjs",
-    "deploy:worker": "npx --yes wrangler@4.114.0 deploy",
-    "check:worker": "node ./scripts/check-worker-routing.mjs && npx --yes wrangler@4.114.0 deploy --dry-run",
-    "deploy:production": "npx --yes wrangler@4.114.0 deploy --config wrangler.production.jsonc",
+    "build": "astro build && pagefind --site dist/client",
+    "build:worker": "npm run build",
+    "deploy:worker": "wrangler deploy --config dist/server/wrangler.json",
+    "check:worker": "wrangler deploy --dry-run --config dist/server/wrangler.json && wrangler deploy --dry-run --config wrangler.production.jsonc",
+    "deploy:production": "wrangler deploy --config wrangler.production.jsonc",
     "preview": "astro preview",
     "astro": "astro",
     "format": "eslint . --fix && prettier -w . --ignore-unknown --cache",
@@ -23,28 +23,29 @@
     "check:production": "node ./scripts/check-production.mjs"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^12.6.12",
-    "@astrojs/mdx": "4.3.1",
-    "@astrojs/sitemap": "3.4.1",
-    "@expressive-code/plugin-line-numbers": "^0.41.3",
+    "@astrojs/cloudflare": "14.4.10",
+    "@astrojs/markdown-remark": "7.3.10",
+    "@astrojs/mdx": "8.1.6",
+    "@astrojs/sitemap": "3.7.7",
+    "@expressive-code/plugin-line-numbers": "0.44.4",
     "@fontsource-variable/geist": "5.2.6",
+    "@fontsource-variable/jetbrains-mono": "5.2.8",
     "@pagefind/default-ui": "1.3.0",
     "@tabler/icons": "3.34.1",
-    "@tailwindcss/vite": "4.1.11",
-    "astro": "5.12.3",
-    "astro-expressive-code": "0.41.3",
-    "astro-icon": "1.1.5",
+    "@tailwindcss/vite": "4.3.5",
+    "astro": "7.4.14",
+    "astro-expressive-code": "0.44.4",
+    "astro-icon": "1.2.0",
     "astro-seo": "0.8.4",
     "mime-types": "^3.0.2",
     "tailwind-variants": "1.0.0",
-    "tailwindcss": "4.1.11",
-    "tw-animate-css": "1.3.6",
-    "@fontsource-variable/jetbrains-mono": "5.2.8"
+    "tailwindcss": "4.3.5",
+    "tw-animate-css": "1.3.6"
   },
   "devDependencies": {
-    "@eslint/js": "9.32.0",
-    "@playform/compress": "0.2.0",
-    "eslint": "9.32.0",
+    "@eslint/js": "9.39.5",
+    "@playform/compress": "0.2.6",
+    "eslint": "9.39.5",
     "eslint-plugin-astro": "1.3.1",
     "eslint-plugin-jsx-a11y": "6.10.2",
     "eslint-plugin-prettier": "5.5.3",
@@ -53,12 +54,13 @@
     "pagefind": "1.3.0",
     "prettier-plugin-astro": "0.14.1",
     "prettier-plugin-tailwindcss": "0.6.14",
+    "puppeteer": "26.0.0",
+    "sharp": "0.35.6",
     "typescript": "5.8.3",
-    "typescript-eslint": "8.38.0",
-    "sharp": "^0.33.0",
-    "puppeteer": "24.35.0"
+    "typescript-eslint": "8.74.0",
+    "wrangler": "4.171.0"
   },
-  "overrides": {
-    "sharp": "^0.33.0"
+  "engines": {
+    "node": ">=22.23.4"
   }
 }

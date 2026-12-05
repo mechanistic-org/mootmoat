@@ -36,7 +36,7 @@ try {
   for (const route of routes) {
     const response = await get(base + route);
     const bytes = Buffer.from(await response.arrayBuffer());
-    const built = await readFile(path.join(root, "dist", `${route.slice(1)}index.html`));
+    const built = await readFile(path.join(root, "dist", "client", `${route.slice(1)}index.html`));
     assert.equal(digest(bytes), digest(built), `${route}: live HTML equals accepted production build`);
     assert.match(response.headers.get("content-type"), /text\/html/);
     assert.equal(response.headers.get("x-content-type-options"), "nosniff");

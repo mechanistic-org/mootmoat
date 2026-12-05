@@ -39,7 +39,7 @@ npm run dev
 `npm run build:worker` invokes the explicit Cloudflare build wrapper, which runs Astro and Pagefind with the required build environment. `npm run check:worker` verifies the generated R2 route accepts filename URLs and packages the development Worker configuration in dry-run mode. To validate production packaging without deploying:
 
 ```sh
-npx --yes wrangler@4.114.0 deploy --dry-run --config wrangler.production.jsonc
+npm exec -- wrangler deploy --dry-run --config wrangler.production.jsonc
 ```
 
 The content check verifies the route inventory, internal links and fragments, source metadata, all twelve canvases, English-only Pagefind output, sitemap parity, and absence of obsolete public claims. `npm run lint` runs the repository ESLint check after a clean install. TypeScript 5.8.3 is pinned as a development dependency to satisfy the retained typescript-eslint 8.38.0 peer range. Lint currently passes with zero errors and ten existing import-order warnings; see [issue #15's tooling receipt](docs/receipts/issue-15.md). The former Vitest and motion-coverage scripts had no installed Vitest runner or test target and were removed with the unused template machinery.

@@ -16,7 +16,7 @@ let devFs: any = null;
 let devPath: any = null;
 let devMime: any = null;
 
-export const GET: APIRoute = async ({ params, locals }) => {
+export const GET: APIRoute = async ({ params }) => {
   const assetPath = params.path;
 
   if (!assetPath) {
@@ -25,8 +25,8 @@ export const GET: APIRoute = async ({ params, locals }) => {
 
   // 1. PRODUCTION STRATEGY (Cloudflare Proxy)
   if (import.meta.env.PROD) {
-    // @ts-ignore
-    const R2 = locals?.runtime?.env?.MOOTMOAT_ASSETS;
+    const { env } = await import("cloudflare:workers");
+    const R2 = env.MOOTMOAT_ASSETS;
 
     if (!R2) {
       console.error("[R2 Proxy] Critical: 'MOOTMOAT_ASSETS' binding missing in Prod!");
@@ -74,11 +74,16 @@ export const GET: APIRoute = async ({ params, locals }) => {
       }
 
       const stagingRoot = path.resolve("D:/GitHub/mootmoat-assets/R2_MIRROR");
-      const filePath = path.join(stagingRoot, decodedPath);
+      const filePath = path.resolve(stagingRoot, decodedPath);
+      const isInside = (root: string, candidate: string) => {
+        const relative = path.relative(root, candidate);
+        return relative && relative !== ".." && !relative.startsWith(".." + path.sep) && !path.isAbsolute(relative);
+      };
+      if (!isInside(stagingRoot, filePath)) return new Response("Not Found", { status: 404 });
 
-      if (!fs.existsSync(filePath)) {
+      if (!fs.existsSync(filePath) || !isInside(fs.realpathSync(stagingRoot), fs.realpathSync(filePath)) || !fs.statSync(filePath).isFile()) {
         console.warn(`[Asset Proxy] 404 - File Not Found at: ${filePath}`);
-        return new Response(`Not Found Local: ${filePath}`, { status: 404 });
+        return new Response("Not Found", { status: 404 });
       }
 
       const contentType = mime.lookup(filePath) || "application/octet-stream";
