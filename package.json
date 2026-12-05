@@ -3,14 +3,27 @@
   "type": "module",
   "version": "1.0.1",
   "packageManager": "npm@11.17.0",
+  "workerGuard": {
+    "outputDirs": [
+      "dist"
+    ],
+    "serverDir": "dist/server",
+    "collections": {
+      "src/docs/data/docs": [
+        "*.mdx"
+      ]
+    }
+  },
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build && pagefind --site dist/client",
-    "build:worker": "npm run build",
-    "deploy:worker": "wrangler deploy --config dist/server/wrangler.json",
+    "build:worker": "node scripts/guard-worker.mjs build",
+    "check:deploy": "node scripts/guard-worker.mjs verify",
+    "test:worker-guard": "node --test tests/worker-guard.test.mjs",
+    "deploy:worker": "node scripts/guard-worker.mjs verify && wrangler deploy --config dist/server/wrangler.json",
     "check:worker": "wrangler deploy --dry-run --config dist/server/wrangler.json && wrangler deploy --dry-run --config wrangler.production.jsonc",
-    "deploy:production": "wrangler deploy --config wrangler.production.jsonc",
+    "deploy:production": "node scripts/guard-worker.mjs verify && wrangler deploy --config wrangler.production.jsonc",
     "preview": "astro preview",
     "astro": "astro",
     "format": "eslint . --fix && prettier -w . --ignore-unknown --cache",

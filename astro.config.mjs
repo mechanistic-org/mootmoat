@@ -1,3 +1,4 @@
+import guardGeneratedWorker from "./scripts/guard-generated-worker.mjs";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import { pluginLineNumbers } from "@expressive-code/plugin-line-numbers";
@@ -33,6 +34,7 @@ export default defineConfig({
   // Dynamic R2 filename routes must also match without a final slash.
   trailingSlash: "ignore",
   integrations: [
+    guardGeneratedWorker(),
     {
       name: "mootmoat-r2-route",
       hooks: {

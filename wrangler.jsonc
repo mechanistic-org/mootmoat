@@ -1,5 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
+  "build": { "command": "node scripts/guard-worker.mjs wrangler" },
   "name": "mootmoat",
   "main": "@astrojs/cloudflare/entrypoints/server",
   "compatibility_date": "2026-08-30",

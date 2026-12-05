@@ -60,3 +60,9 @@ The historical `session_mining_mootmoat_v1.md` is a session record, not a curren
 - [Approved keep-kill-rewrite ruling](https://github.com/mechanistic-org/mootmoat/issues/8#issuecomment-5546452747)
 - [Content cleanup contract](https://github.com/mechanistic-org/mootmoat/issues/9)
 - [Ruling-to-file receipt](docs/receipts/issue-9.md)
+
+## Local Worker deployment check
+
+Run `npm run build:worker` to prepare a deployable build. Both `npm run deploy:worker` and `npm run deploy:production` verify the publication inputs against the Git index and check the prepared output before invoking Wrangler. Use `npm run check:deploy` to run the same check without uploading.
+
+If the check lists a local-only route or public asset, move the draft outside the publication inputs or add the intended file to Git, then rebuild. A missing build record or changed output also requires a new Worker build. The repository Wrangler configs apply the same check to direct deploys. Local preview stays available.
