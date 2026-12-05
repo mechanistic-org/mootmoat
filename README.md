@@ -20,7 +20,7 @@ The five MDX documents live in `src/docs/data/docs/`. Their source metadata link
 
 ## Local use
 
-Use a Node.js version supported by the locked Astro release and npm. `package-lock.json` is the dependency lockfile.
+Use the Node.js version in `.node-version` and npm 11.17.0. `package-lock.json` is the dependency lockfile.
 
 ```sh
 npm ci
