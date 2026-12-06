@@ -16,7 +16,9 @@ test("only a checked build with tracked publication inputs can pass the deploy g
 	const pass = (mode) => { const r = run(mode); assert.equal(r.status, 0, r.stderr); };
 	const fail = (mode, pattern) => { const r = run(mode); assert.equal(r.status, 1, r.stdout); assert.match(r.stderr, pattern); };
 	const git = (...args) => execFileSync("git", args, { cwd: root });
-	await put("guard.mjs", await readFile(new URL("../scripts/guard-worker.mjs", import.meta.url)));
+	const guard = await readFile(new URL("../scripts/guard-worker.mjs", import.meta.url), "utf8");
+	// Simulate a regression only in the disposable test fixture.
+	await put("guard.mjs", guard.replace('await walk("public", check);', ""));
 	await put("package.json", JSON.stringify({ workerGuard: { buildScript: "build.mjs", outputDirs: ["dist"] } }));
 	await put("build.mjs", 'import { mkdirSync, writeFileSync } from "node:fs"; mkdirSync("dist", {recursive:true}); writeFileSync("dist/index.html", "home");');
 	await put(".gitignore", "dist/\n.astro/\npublic/ignored/\nsrc/pages/spike/\n");
